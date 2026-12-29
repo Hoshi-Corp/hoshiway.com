@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { entries, languages, sections } from '../../data/entries';
+export async function getStaticPaths() {
+  return (await getCollection('articles')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
+// The next article in the same section, going back to the newest after the oldest.
+const home = d.sections[0];
+const list = await entries(home);
+const next = list[(list.findIndex((e) => e.id === entry.id) + 1) % list.length];
+---
+<Base title={`${d.title} | Masaru Hoshi`} description={d.description} lang={d.lang} cols={7} section={`/${home}/`}>
+  <article>
+    <header class="poster poster--title"><h1>{d.title}</h1>
+      <p class="byline"><span>{languages[d.lang]}</span>{d.date && <time datetime={d.date.toISOString().slice(0, 10)}>{d.date.toLocaleDateString(d.lang === 'pt' ? 'pt-BR' : 'en-CA', { dateStyle: 'long', timeZone: 'UTC' })}</time>}
+        {d.origin && <span>{d.source ? <a href={d.source}>{d.origin}</a> : d.origin}</span>}
+        {d.sections.map((s) => <a href={`/${s}/`} lang="en">{sections[s]}</a>)}</p></header>
+    <div class="read">
+      {toc.length > 2 && <nav class="toc" aria-label="In this article"><ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol></nav>}
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+  {next.id !== entry.id && <aside class="next" aria-label="Next article"><h2 lang={next.lang}><a href={next.href}>{next.title}</a></h2><p lang={next.lang}>{next.description}</p><p class="next__lang" lang={next.lang}>{languages[next.lang]}</p></aside>}
+</Base>

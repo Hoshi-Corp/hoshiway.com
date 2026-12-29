@@ -1,0 +1,1 @@
+{"name":"hoshiway","type":"module","private":true,"version":"0.0.1","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"@astrojs/sitemap":"^3.7.8","@fontsource-variable/radio-canada":"^6.0.1","@fontsource-variable/radio-canada-big":"^6.0.1","@fontsource/noto-sans-jp":"^6.0.1","astro":"^7.5.4"},"devDependencies":{"wrangler":"^4.177.0"}}

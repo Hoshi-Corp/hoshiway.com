@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Crest from '../components/Crest.astro';
+import Rows from '../components/Rows.astro';
+import { entries } from '../data/entries';
+const items = await entries('about');
+---
+<Base title="About Masaru Hoshi" description="Father, husband, son, karateka, podcaster, software engineer." cols={4}>
+  <section class="poster"><h1>About</h1><p class="lead">Just another Japanese-Brazilian-Canadian guy.</p></section>
+  <section class="sheet split"><img src="/masaru-hoshi.jpg" width="768" height="1024" alt="Masaru Hoshi in black-framed glasses, looking sideways at the camera with a half smile"><div class="prose prose--big">
+    <p>My father was born in Tokyo. He was 19 when he arrived in Brazil, alone.</p>
+    <p>I grew up there, with Portuguese and Japanese as my mother languages. When I moved to Canada I lived in Québec City for seven years, which is why I speak French as well. These days I write mostly in English, so something is always getting lost in translation. I tend to go looking for it.</p>
+    <p>I started karate as <a href="/articles/first-steps-as-a-black-belt/">something to do with my son</a> and expected it to last a couple of months. It did not go to plan, and now <a href="/martial-arts/">martial arts</a> are a large part of my life.</p>
+    <p>I play guitar, bass and Japanese taiko, all as an amateur. I founded and co-host <a href="/podcasts/">Canadá Agora</a>, one of four podcasts I have worked on. It is on a break and will be back.</p>
+    <p>The rest of the time I <a href="/technology/">build software for a living</a> and tell people to watch The Bear.</p>
+    <p>Hoshi is my family name, which explains the name of this place. If you want to talk, <a href="https://www.linkedin.com/in/mhoshi/">find me on LinkedIn</a>.</p>
+  </div></section>
+  <section class="sheet family"><div><h2>My family crest</h2><p class="lead">A fan with the sun on it, inside a ring.</p>
+    <p>It recalls a story from <cite>The Tale of the Heike</cite>. In 1185, at Yashima, the Taira raised a fan with a sun on it above one of their boats, as a dare. The archer Nasu no Yoichi rode into the waves and brought it down with one arrow. His descendants are said to have taken the fan as their crest.</p>
+    <p>A ring around a crest often marked a branch of a family.</p>
+    <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:Japanese_Crest_Maru_ni_Hinomaru_Sen.svg">Crest drawing from Wikimedia Commons</a>, recoloured here, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div>
+    <Crest split label="The Hoshi family crest: a fan with a red sun, inside a ring" /></section>
+  <section class="sheet fill-grey stack"><h2>I also write about politics</h2><Rows items={items} /></section>
+</Base>

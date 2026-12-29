@@ -1,0 +1,36 @@
+---
+import '@fontsource-variable/radio-canada-big';
+import '@fontsource-variable/radio-canada';
+import '@fontsource/noto-sans-jp/400.css';
+import '@fontsource/noto-sans-jp/700.css';
+import '../styles/global.css';
+import Crest from '../components/Crest.astro';
+// field: colour of the poster's right side. cols: the column (of 12) where it starts.
+const { title, description, lang = 'en', field = 'blue', cols = 7, size, section } = Astro.props;
+const path = Astro.url.pathname;
+const links = [['/technology/', 'Technology'], ['/martial-arts/', 'Martial Arts'], ['/podcasts/', 'Podcasts'], ['/about/', 'About']];
+const here = section ?? path;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={new URL(path, Astro.site)}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page" data-field={field} style={`--cols:${cols}${size ? `;--title:${size}vw` : ''}`}>
+    <header class="top"><a class="mark" href="/" aria-label="Hoshi Way, home"><b>Hoshi</b><br>Way</a>
+      <nav aria-label="Main" lang="en">{links.map(([h, l]) => <a href={h} aria-current={here.startsWith(h) ? 'page' : undefined}>{l}</a>)}</nav></header>
+    <main id="main"><slot /></main>
+    <footer class="foot" lang="en"><div class="foot__sign"><Crest /><p class="foot__line">Good luck, my friends. Good luck.</p></div>
+      <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/mhoshi/">LinkedIn</a><a href="https://medium.com/@masaruhoshi">Medium</a><a href="https://github.com/masaruhoshi">GitHub</a><a href="https://canadaagora.com">Canadá Agora</a></nav></footer>
+  </div>
+</body>
+</html>

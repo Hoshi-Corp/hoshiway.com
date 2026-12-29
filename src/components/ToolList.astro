@@ -1,0 +1,5 @@
+---
+import { tools, workspace } from '../data/tools';
+---
+<ul class="cols">{tools.map((t) => <li><h3><a href={t.href}>{t.name}</a></h3><p>{t.line}</p></li>)}</ul>
+<p class="acts"><a class="lnk" href={workspace}>Take them, they are open source</a></p>

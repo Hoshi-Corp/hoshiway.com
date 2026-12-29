@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+// Years and episode counts are from Apple Podcasts, December 2026. BC Pangeia has neither: Masaru to supply.
+const others = [
+  { name: 'PoDeixar', lang: 'pt', langs: [['pt', 'Português']], years: '2012 to 2020', line: 'Daily life in Canada and a lot of small talk, with Lindoberg Gonçalves and Andrea Zotelli. 264 episodes.', href: 'https://open.spotify.com/show/5bFa2N39iujl46TnpposCC', cta: 'Listen to PoDeixar' },
+  { name: 'BC Pangeia', lang: 'pt', langs: [['pt', 'Português']], line: 'Geopolitics, as a show inside the BrothersCast podcast. I was responsible for its episodes.', href: 'https://open.spotify.com/show/66g4JmqUEVvephOi6x5xWO', cta: 'Find it on BrothersCast' },
+  { name: 'Franglish MainteNow', lang: 'fr', langs: [['en', 'English'], ['fr', 'Français']], years: '2017 to 2018', line: 'Living in Canada in two languages at once, with Lindoberg Gonçalves. 17 episodes.', href: 'https://open.spotify.com/show/4mfaQnXMxwK5yN3GJy428I', cta: 'Listen to Franglish MainteNow' },
+];
+---
+<Base title="Podcasts by Masaru Hoshi" description="Podcasts by Masaru Hoshi: Canadá Agora, PoDeixar, BC Pangeia and Franglish MainteNow, in Portuguese, English and French." field="red" cols={4}>
+  <section class="poster"><h1>Podcasts</h1><p class="lead">Four shows, in three languages.</p></section>
+  <section class="sheet"><h2 class="huge" lang="pt-BR">Canadá Agora</h2>
+    <p class="lead hang">News, politics and daily life in Canada, with Paulo Enrique Dantas. It is on a break and it will be back.</p>
+    <p class="show hang"><span lang="pt-BR">Português</span><span>Since 2022</span><span>149 episodes so far</span></p>
+    <p class="acts hang"><a class="btn" href="https://open.spotify.com/show/5l3HgF7npLcf41bxI09AQN">Listen on Spotify</a><a class="lnk" href="https://canadaagora.com">Visit canadaagora.com</a></p></section>
+  <section class="sheet fill-grey split"><div><h2>The others</h2><p>All of them are on Spotify.</p></div>
+    <ol class="jobs">{others.map((s) => <li><h3 lang={s.lang}>{s.name}</h3><p>{s.line}</p><p class="show">{s.langs.map(([l, n]) => <span lang={l}>{n}</span>)}{s.years && <span>{s.years}</span>}</p><p class="acts"><a class="lnk" href={s.href}>{s.cta}</a></p></li>)}</ol></section>
+  <section class="sheet fill-blue"><h2 class="loud">More than 430 episodes.</h2></section>
+</Base>

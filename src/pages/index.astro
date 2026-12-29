@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Crest from '../components/Crest.astro';
+---
+<Base title="Masaru Hoshi" description="The personal website of Masaru Hoshi: thoughts, ideas and projects." cols={7}>
+  <section class="poster poster--home"><h1>Masaru Hoshi</h1>
+    <p class="lead">Not empty-handed. Not without opinions. But ready to listen.</p>
+    <p class="from">Japanese father, childhood in Brazil, home in Canada.</p>
+    <Crest label="The Hoshi family crest: a fan with a red sun, inside a ring" />
+    <p class="acts"><a class="btn" href="/about/">More about me</a><a class="lnk" href="/technology/">See my work</a></p></section>
+  <section class="sheet split"><div><h2>Start anywhere</h2><p>What I do, and what I wrote about it.</p></div>
+    <p class="spec"><a href="/technology/">Technology</a> <a href="/martial-arts/">Martial Arts</a> <a href="/podcasts/">Podcasts</a> <a href="/about/">About me</a></p></section>
+  <section class="sheet fill-blue"><h2 class="loud">I make software that somebody has to live with.</h2>
+    <p class="lead hang">From a dial-up provider to Conectiva, Ubisoft and Qlik.</p><p class="acts hang"><a class="lnk" href="/technology/">See my work</a></p></section>
+  <section class="sheet"><h2 class="loud">I gave karate a couple of months.</h2><p class="lead hang">It was a father-son activity. I am now a 4th dan in Okinawa Goju Ryu.</p><p class="acts hang"><a class="lnk" href="/martial-arts/">My life in martial arts</a></p></section>
+  <section class="sheet fill-red pair"><h2 class="huge">Canadá Agora</h2><div><p class="lead">My podcast about life in Canada, in Portuguese. It is on a break and it will be back. I made three others too, one of them about geopolitics.</p><p class="acts"><a class="btn" href="/podcasts/">My podcasts</a></p></div></section>
+  <section class="sheet fill-grey me"><div><h2 class="loud">Just another Japanese-Brazilian-Canadian guy.</h2><p class="acts"><a class="lnk" href="/about/">More about me</a></p></div><img src="/masaru-hoshi.jpg" width="768" height="1024" alt="Masaru Hoshi in black-framed glasses, looking sideways at the camera with a half smile" loading="lazy"></section>
+</Base>
