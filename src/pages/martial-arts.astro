@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Rows from '../components/Rows.astro';
+import { entries } from '../data/entries';
+const items = await entries('martial-arts');
+const ranks = [
+  { name: '4th dan', line: 'Okinawa Goju Ryu karate.', img: '/masaru-karate.jpg', w: 666, h: 832, alt: 'Masaru Hoshi in a white karate uniform and black belt, standing beside a bronze bust in a wooden dojo' },
+  { name: '3rd dan', line: 'Okinawa kobudo, the weapons side.', img: '/masaru-kobudo.jpg', w: 665, h: 831, alt: 'Masaru Hoshi in a black kobudo uniform, arms crossed, with a wide smile' },
+];
+// Names only: the organizations' logos are not used, at Masaru's request.
+const groups = [
+  { name: 'Dai Nippon Butoku Kai', href: 'https://www.dnbk.org', line: 'I joined because, being half Japanese, I felt I belonged there.' },
+  { name: 'Okinawa Kobudo Doushi Rensei-Kai', href: 'https://www.okdr.org', line: 'My 3rd dan in kobudo comes from here.' },
+  { name: 'Eastern Martial Arts Coalition', href: 'https://emac-ma.org', line: 'I wrote three of the pieces below for its national black belt grading.' },
+];
+---
+<Base title="Martial arts, by Masaru Hoshi" description="Masaru Hoshi is a 4th dan in Okinawa Goju Ryu karate and a 3rd dan in Okinawa kobudo, and writes about their language and history." field="red" cols={7} size={14.4}>
+  <section class="poster"><h1>Martial Arts</h1><p class="lead">Okinawan karate and kobudo. I only meant to try.</p></section>
+  <section class="sheet"><h2>Where I am now</h2>
+    <ul class="duo">{ranks.map((r) => <li><img src={r.img} width={r.w} height={r.h} alt={r.alt}><h3>{r.name}</h3><p>{r.line}</p></li>)}</ul></section>
+  <section class="sheet fill-grey split"><div><h2>Where I belong</h2></div>
+    <ul class="jobs">{groups.map((g) => <li><h3><a href={g.href}>{g.name}</a></h3><p>{g.line}</p></li>)}</ul></section>
+  <section class="sheet stack"><h2>What I wrote about it</h2><Rows items={items} /></section>
+</Base>

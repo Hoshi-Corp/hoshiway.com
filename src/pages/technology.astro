@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Rows from '../components/Rows.astro';
+import ToolList from '../components/ToolList.astro';
+import { entries } from '../data/entries';
+const items = await entries('technology');
+// Screenshots come from each repository's docs/screenshots and use demo data.
+const apps = [
+  { name: 'Cadence', field: 'blue', line: 'A Mac menu bar app that times your focus, tells you to drink water and writes down what you did.', href: 'https://github.com/Hoshi-Corp/cadence', img: '/projects/cadence.webp', w: 600, h: 758, alt: 'Cadence during a focus session: a countdown at 18:42, the next reminders and a quick log' },
+  { name: 'Cafecito', field: 'red', line: 'A shared calendar that finds the next time all your friends are free.', href: 'https://github.com/Hoshi-Corp/cafecito', img: '/projects/cafecito.webp', w: 860, h: 1800, alt: 'Cafecito on a phone: the next time everyone is free is Thursday, 6 to 7 PM, above an autumn park' },
+];
+const jobs = [
+  ['An ISP', 'We got people online. Then they asked, “Okay, now what?”'],
+  ['Conectiva', 'Linux in Brazil, and a business built on software people could get for free.'],
+  ['Ubisoft', 'Players did not care how innovative the technology was. They cared about the game.'],
+  ['Qlik', 'The move to cloud: Kubernetes, reliability, security, many regions at once.'],
+];
+---
+<Base title="Technology, by Masaru Hoshi, software engineer" description="Nearly thirty years in software, from dial-up to cloud." cols={5} size={15}>
+  <section class="poster"><h1>Technology</h1><p class="lead">Nearly thirty years of software that somebody has to live with.</p></section>
+  <section class="sheet"><h2>Two apps I made</h2>
+    <ul class="duo">{apps.map((a) => <li><div class={`stage fill-${a.field}`}><img src={a.img} width={a.w} height={a.h} alt={a.alt}></div><h3>{a.name}</h3><p>{a.line}</p><p><a class="lnk" href={a.href}>See {a.name} on GitHub</a></p></li>)}</ul></section>
+  <section class="sheet fill-grey"><h2 class="narrow">I also build machines for myself.</h2><ToolList /></section>
+  <section class="sheet split"><div><h2>Dial-up to cloud</h2><p>Four places that taught me something.</p></div>
+    <ol class="jobs">{jobs.map(([n, l]) => <li><h3>{n}</h3><p>{l}</p></li>)}</ol></section>
+  <section class="sheet fill-grey stack"><h2>What I wrote about it</h2><Rows items={items} /></section>
+  <section class="sheet fill-blue"><h2 class="loud">Want to talk about work?</h2><p class="acts hang"><a class="btn" href="https://www.linkedin.com/in/mhoshi/">Find me on LinkedIn</a></p></section>
+</Base>

@@ -1,0 +1,5 @@
+---
+import { languages, when } from '../data/entries';
+const { items } = Astro.props;
+---
+<ol class="rows">{items.map((e) => <li><a href={e.href}><h2 lang={e.lang}>{e.title}</h2><p lang={e.lang}>{e.description}</p><span class="rows__meta"><span lang={e.lang}>{languages[e.lang]}</span>{e.date && <time datetime={e.date.toISOString().slice(0, 10)}>{when(e.date)}</time>}</span></a></li>)}</ol>
